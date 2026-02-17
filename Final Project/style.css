@@ -1,0 +1,254 @@
+/* style.css */
+:root {
+    --accent-pink: #ffafcc;
+    --deep-pink: #fb6f92;
+    --soft-white: #fff5f7;
+    --text-gray: #5f5f5f;
+    --white: #ffffff;
+    --header-height: 70px;
+    --footer-height: 60px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--soft-white);
+    color: var(--text-gray);
+    display: flex;
+    flex-direction: column;
+    /* Space for fixed header and footer */
+    padding-top: var(--header-height);
+    padding-bottom: var(--footer-height);
+}
+
+/* --- Static Header --- */
+header {
+    background: var(--white);
+    height: var(--header-height);
+    padding: 0 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(251, 111, 146, 0.1);
+    
+    /* Fixing to top */
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+}
+
+/* Profile */
+.profile-circle {
+    width: 36px;      /* smaller size */
+    height: 36px;
+    background-color: #ff4d6d; /* pink/red */
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;  /* smaller letter */
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.user-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+/* --- Static Footer --- */
+footer {
+    background: var(--white);
+    height: var(--footer-height);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-top: 1px solid var(--accent-pink);
+    color: var(--deep-pink);
+    font-size: 0.9rem;
+    font-weight: 500;
+
+    /* Fixing to bottom */
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+}
+
+/* --- Main Content Area --- */
+.main-content {
+    flex: 1; /* Pushes footer down if content is short */
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+/* Logo and Buttons */
+.logo {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--deep-pink);
+    text-decoration: none;
+}
+
+.nav-links { display: flex; gap: 20px; align-items: center; }
+.nav-links a { text-decoration: none; color: var(--text-gray); font-weight: 500; }
+
+.btn {
+    padding: 8px 20px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.btn-signup { background: var(--deep-pink); color: white; }
+
+/* Grid System */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    padding-bottom: 20px; /* Extra space before footer */
+}
+
+.card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+/* Add these to your style.css if not already there */
+
+.page-intro {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.page-intro h1 {
+    color: var(--deep-pink);
+    font-size: 2.5rem;
+    margin-bottom: 5px;
+}
+
+.btn-download {
+    background-color: #f0f0f0;
+    color: #333;
+    font-size: 0.85rem;
+}
+
+.btn-download:hover {
+    background-color: #e0e0e0;
+}
+
+.btn-save {
+    background-color: var(--accent-pink);
+    color: white;
+    font-size: 0.85rem;
+}
+
+.btn-save:hover {
+    background-color: var(--deep-pink);
+}
+
+.search-container input {
+    border: 2px solid var(--soft-white);
+    background: var(--soft-white);
+    padding: 8px 15px;
+    border-radius: 20px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.search-container input:focus {
+    border-color: var(--accent-pink);
+    background: #fff;
+}
+
+/*Pattrns*/
+
+/* FORCE FLEX LAYOUT */
+.product-wrapper {
+    display: flex !important; /* Ensure it overrides any other display settings */
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 20px;
+    gap: 50px;
+}
+
+/* Left side (Image) */
+.product-left-column {
+    flex: 0 0 55%; /* Fixed width at 55% */
+}
+
+.main-image-container img {
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    border: 1px solid #eee;
+}
+
+/* Right side (Text) */
+.product-right-column {
+    flex: 0 0 40%; /* Fixed width at 40% */
+}
+
+/* Badges for PDF/Video */
+.meta-badges {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.badge {
+    background: var(--soft-white);
+    color: var(--deep-pink);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border: 1px solid var(--accent-pink);
+}
+
+.price-tag {
+    font-size: 1.8rem;
+    color: #333;
+    margin: 25px 0;
+}
+
+/* Fix for buttons to ensure they stay side-by-side */
+.action-buttons {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.buy-btn {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    box-shadow: 0 4px 15px rgba(79, 172, 254, 0.4);
+}
+
+/* MOBILE VIEW - The only time they should stack */
+@media (max-width: 900px) {
+    .product-wrapper {
+        flex-direction: column !important;
+    }
+    .product-left-column, .product-right-column {
+        flex: 0 0 100%;
+    }
+}
